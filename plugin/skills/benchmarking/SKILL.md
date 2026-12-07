@@ -130,7 +130,7 @@ The protocol is unchanged; the differences (hardware name via `--serve-args "--g
 
 ## Decision and reporting rules
 
-- No comparison across precisions; if engines share none, compare at BF16 and report quantised runs against their own ceilings. The one exception is a format trade-off ([evaluating-quantization](../evaluating-quantization/SKILL.md), "The cross-precision rule"): speed alone across precisions is never reported.
+- No comparison across precisions; if engines share none, compare at BF16 and report quantised runs against their own ceilings. The one exception is a format trade-off ([evaluating-quantization](../evaluating-quantization/SKILL.md), "The cross-precision rule"). No label (deployment, fallback, or any other) makes a cross-engine, cross-precision row publishable: rerun every engine at the same precision (build the weight type, use offload, fix the setup) before the comparison is reported; until then it is not reported.
 - A speedup needs a ratio whose paired CI95 over interleaved rounds excludes 1. A CI wider than the effect means more rounds, never a conclusion (UNPROVEN, not a tie).
 - Above 100% of the ceiling: stop and find the error (token count, dtype, L2-resident weights). After an exact byte cut, recompute bytes per token for the new storage format first. `N*` comes from open-loop runs with each engine's best serving config; closed loops hide overload.
 - Latencies, tok/s and `N*` are **observed** (cite the record), `compare` ratios too; `ratio_to_best` with its CI, % of ceiling, goodput and cost are **derived** (show the formula); any *why* is **inferred** until a profile shows it.

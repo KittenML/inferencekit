@@ -80,7 +80,7 @@ Result links descriptively to Details or its evidence table for ids, numeric cla
 - [ ] Every number has an evidence id, or a formula whose inputs have ids.
 - [ ] Every number is labelled observed / derived / inferred.
 - [ ] Claim verdicts use only PASS / FAIL / UNPROVEN / NOT RUN; comparison verdicts only `improved | regressed | within_noise | inconclusive`, from `inferencekit compare` or a `bench rounds` paired ratio CI.
-- [ ] No speed claim crosses precisions; cross-precision rows are labelled "cross-precision: not an engine comparison", with no ratio verdict. Exception: a format trade-off ([evaluating-quantization](../evaluating-quantization/SKILL.md)) may show its speed ratio with CI95 only next to its quality verdict against the full-precision reference, labelled "cross-precision: format trade-off, not an engine comparison", with no `improved` / `regressed`.
+- [ ] No speed claim crosses precisions; cross-precision rows are labelled "cross-precision: not an engine comparison", with no ratio verdict. Exception: a format trade-off ([evaluating-quantization](../evaluating-quantization/SKILL.md)) may show its speed ratio with CI95 only next to its quality verdict against the full-precision reference, labelled "cross-precision: format trade-off, not an engine comparison", with no `improved` / `regressed`. No label (deployment, fallback, or any other) makes a cross-engine, cross-precision row publishable: rerun every engine at the same precision (build the weight type, use offload, fix the setup) before the comparison is reported; until then it is not reported.
 - [ ] Published timing is client-measured: served LLMs or complete media requests. Diagnostic engine timings are labelled.
 - [ ] Every speedup has a ratio with its CI95 and the conservative bound quoted; "up to", "slightly faster", "near optimal" are absent.
 - [ ] Every engine row states its version, resolved key settings and whether it was tuned for this goal.
@@ -109,7 +109,7 @@ Populate every applicable column from evidence; mark missing checks UNPROVEN or 
 - Publish losses next to wins, with the same rigour. Why: readers calibrate trust from them.
 - Never upgrade a verdict in prose ("UNPROVEN but clearly faster"). Why: the verdict exists to stop that sentence.
 - Never extrapolate across GPUs, precisions, context lengths, buckets or concurrency levels you did not measure. Write NOT RUN.
-- Refuse a cross-precision speed claim even when asked; offer the same-precision comparison and the cross-precision row labelled as such. The only exception is a format trade-off from evaluating-quantization: the speed ratio with its CI95 next to the row's quality verdict, labelled "cross-precision: format trade-off, not an engine comparison", with no `improved` / `regressed` verdict. Why: a format buys its speed with quality, so only the pair is a result; speed alone across precisions is still refused.
+- Refuse a cross-precision speed claim even when asked; offer the same-precision comparison and the cross-precision row labelled as such. The only exception is a format trade-off from evaluating-quantization: the speed ratio with its CI95 next to the row's quality verdict, labelled "cross-precision: format trade-off, not an engine comparison", with no `improved` / `regressed` verdict. Why: a format buys its speed with quality, so only the pair is a result.
 
 ## Reporting rules
 

@@ -11,7 +11,7 @@ A row is one (engine at a pinned version, checkpoint at a pinned sha, KV dtype) 
 | Same engine, reference checkpoint | nothing: the reference | `reference` |
 | Same engine, quantized checkpoint | the format | `cross-precision: format trade-off, not an engine comparison` |
 | Same engine and weights, FP8 KV cache | the KV dtype | the same, plus "KV dtype only" |
-| Another engine, another format | nothing: a deployment option | `cross-precision and cross-engine: deployment option` |
+| Another engine, another format | nothing | not a comparison: rerun every engine at the same precision (build the weight type, use offload, fix the setup) before the comparison is reported; until then it is not reported |
 | A weight-only fallback path (e.g. W8A16 on a GPU without FP8 tensor cores) | the fallback | its own row, with the path named |
 
 ## 2. One manifest, several checkpoints

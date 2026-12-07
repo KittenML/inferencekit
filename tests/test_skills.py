@@ -31,7 +31,7 @@ AGENT_MD = PLUGIN_MD + [ROOT / "AGENTS.md"] + OPTIONAL_AGENT_DOCS
 MAX_SKILL_LINES = 300
 MAX_MD_LINES = 400
 # Includes task-quality policies and conditionally loaded AMD/Apple operational recipes.
-MAX_PLUGIN_BYTES = 730_000  # context guard for skills, references and scripts
+MAX_PLUGIN_BYTES = 731_000  # context guard for skills, references and scripts
 # The two video references are read only for video work (the skills link them for that alone), so they have their
 # own cap and do not count toward MAX_PLUGIN_BYTES.
 VIDEO_REFERENCES = (PLUGIN / "skills" / "optimizing-inference" / "references" / "video.md",
