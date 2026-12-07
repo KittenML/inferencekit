@@ -16,6 +16,7 @@ The draft report or claims, the brief or intake, the code diff, `ikstep digest` 
 - **verdicts:** a speedup comes from interleaved rounds (`bench rounds` `ratio_to_best`, or `compare` for `bench decode`), its CI95 excludes 1, the conservative bound is quoted in every target bucket, and words match the tool verdict (`improved`, `regressed`, `within_noise`, `inconclusive`). Missing data is UNPROVEN or NOT RUN, never PASS, zero or blank.
 - **protocol:**
   - Rows ranked together share precision (weights, activations, KV cache, lm_head), model revision, GPU, prompt set, `max_tokens` and chat-template setting; a format trade-off row is labelled cross-precision with its own quality verdict, or it is a blocker.
+  - Refute any compared row or table cell whose engines differ in precision (weights, activations, KV cache), whatever label it carries; the fix is a same-precision rerun of every engine, not a label.
   - Every ranked engine has a `gates run` PASS (NOT RUN is not a pass), quality on the exact speed config inside the A/A floor, and each kept knob shown in effect.
   - A fast path that switches off for logprobs or concurrency has an exactness check on the timed path (no logprobs, concurrency 1, token ids). Sampling and `top_logprobs` come from one head computation, or the difference is declared.
   - Greedy divergence from the baseline is explained; exactness was re-checked after the last config change.

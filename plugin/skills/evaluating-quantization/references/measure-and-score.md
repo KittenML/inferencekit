@@ -11,7 +11,7 @@ A row is one (engine at a pinned version, checkpoint at a pinned sha, KV dtype) 
 | Same engine, reference checkpoint | nothing: the reference | `reference` |
 | Same engine, quantized checkpoint | the format | `cross-precision: format trade-off, not an engine comparison` |
 | Same engine and weights, FP8 KV cache | the KV dtype | the same, plus "KV dtype only" |
-| Another engine, another format | nothing: a deployment option | `cross-precision and cross-engine: deployment option` |
+| Another engine, another format | nothing | not a comparison: rerun every engine at one precision (build the weight type, offload, fix the setup); report nothing until then |
 | A weight-only fallback path (e.g. W8A16 on a GPU without FP8 tensor cores) | the fallback | its own row, with the path named |
 
 ## 2. One manifest, several checkpoints
@@ -101,6 +101,6 @@ Capacity goals add `N*`, goodput and $/1M at `N*` per row.
 
 ## 7. Wording
 
-- Good (illustrative numbers): "On an RTX 5090 with vLLM x.y.z, AWQ INT4 decodes the medium bucket at least 2.1x the BF16 row (ratio CI [2.1, 2.3]; cross-precision: format trade-off, not an engine comparison), with mean KL +0.012 nats over the A/A floor (4-bit margin 0.03: PASS) and GSM8K -0.8 points (CI [-2.0, +0.4], McNemar p = 0.41: PASS at a 2-point margin)."
-- Refuse: "AWQ is 2.2x faster than BF16" (no quality, no CI, no label); "vLLM is 3x faster than llama.cpp" when the rows also differ in format; "4-bit is lossless" (the test can only show a loss smaller than its margin).
+- Good (illustrative numbers): "AWQ INT4 decodes at least 2.1x the BF16 row (CI [2.1, 2.3]; cross-precision: format trade-off, not an engine comparison), KL +0.012 nats over the A/A floor (PASS), GSM8K -0.8 points (CI [-2.0, +0.4]: PASS)."
+- Refuse: "AWQ is 2.2x faster than BF16" (no quality or CI); "4-bit is lossless" (the test can only show a loss smaller than its margin).
 - Every predicted ratio stays labelled **derived (ceiling)** and never appears in the measured column.
