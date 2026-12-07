@@ -64,12 +64,13 @@ The plugin ships a correctness-first engine ([skeleton/README.md](skeleton/READM
 
 1. Profile the supported platform once per lever area; repeat when the bottleneck moves. Identify the critical-path limiter, not summed kernel duration.
 2. Read compiler/dispatch evidence and current research. Choose one hypothesis with a headroom bound and a falsifying test.
-3. Implement behind a switch. Keep the old path runnable; independent alternatives may be written concurrently.
-4. Run one fast screen on representative inputs, including awkward shapes. Exact changes preserve the declared outputs. Legacy lossless text changes use token/logprob checks with near-tie analysis; authorized lossy changes use their task/perceptual screen. Compare against a fixed reference as well as the previous build to catch cumulative drift.
-5. Screen the complete step/request using the existing timer. Keep a reversible commit and numbers, or log the rejection. A faster microkernel alone is insufficient.
-6. Promote promising milestones with the [state.md](../optimizing-inference/references/state.md) schedule: text uses `ikstep job light`; other modalities use registered checks. Baseline proof is reused until its config changes.
-7. Run full proof once for the final candidate and any commit handed over (`ikstep job full` for text). A claimed change needs interleaved A/B confidence intervals and a profile showing the mechanism. Missing reference: use the [no-reference route](../proving-correctness/SKILL.md#no-higher-precision-reference).
-8. Follow the approved stop rule and `goals.after_target`. A stated deadline: work to it minus the report reserve. Explicit zero reserve means continuous validation/packaging. Log the next untried lever and why.
+3. Before writing or changing a kernel, search the baseline's and GGML/llama.cpp/upstream engines' issues, pull requests and known fast kernels for this operation on this hardware (WebSearch/WebFetch, done by the agent itself). Record the sources and what was learned in the experiment log (`runs/<run-id>/experiments.jsonl`).
+4. Implement behind a switch. Keep the old path runnable; independent alternatives may be written concurrently.
+5. Run one fast screen on representative inputs, including awkward shapes. Exact changes preserve the declared outputs. Legacy lossless text changes use token/logprob checks with near-tie analysis; authorized lossy changes use their task/perceptual screen. Compare against a fixed reference as well as the previous build to catch cumulative drift.
+6. Screen the complete step/request using the existing timer. Keep a reversible commit and numbers, or log the rejection. A faster microkernel alone is insufficient.
+7. Promote promising milestones with the [state.md](../optimizing-inference/references/state.md) schedule: text uses `ikstep job light`; other modalities use registered checks. Baseline proof is reused until its config changes.
+8. Run full proof once for the final candidate and any commit handed over (`ikstep job full` for text). A claimed change needs interleaved A/B confidence intervals and a profile showing the mechanism. Missing reference: use the [no-reference route](../proving-correctness/SKILL.md#no-higher-precision-reference).
+9. Follow the approved stop rule and `goals.after_target`. A stated deadline: work to it minus the report reserve. Explicit zero reserve means continuous validation/packaging. Log the next untried lever and why.
 
 Do not run full gates, task evaluations, balanced rounds or a new profile after every edit. Exploration screens never become published proof. Final timing includes the complete client request; label step/microkernel measurements separately.
 
