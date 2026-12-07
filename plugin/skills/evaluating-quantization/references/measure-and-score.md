@@ -101,6 +101,6 @@ Capacity goals add `N*`, goodput and $/1M at `N*` per row.
 
 ## 7. Wording
 
-- Good (illustrative numbers): "On an RTX 5090 with vLLM x.y.z, AWQ INT4 decodes the medium bucket at least 2.1x the BF16 row (ratio CI [2.1, 2.3]; cross-precision: format trade-off, not an engine comparison), with mean KL +0.012 nats over the A/A floor (4-bit margin 0.03: PASS) and GSM8K -0.8 points (CI [-2.0, +0.4], McNemar p = 0.41: PASS at a 2-point margin)."
-- Refuse: "AWQ is 2.2x faster than BF16" (no quality, no CI, no label); "vLLM is 3x faster than llama.cpp" when the rows also differ in format; "4-bit is lossless" (the test can only show a loss smaller than its margin).
+- Good (illustrative numbers): "AWQ INT4 decodes at least 2.1x the BF16 row (CI [2.1, 2.3]; cross-precision: format trade-off, not an engine comparison), KL +0.012 nats over the A/A floor (PASS), GSM8K -0.8 points (CI [-2.0, +0.4]: PASS)."
+- Refuse: "AWQ is 2.2x faster than BF16" (no quality, no CI, no label); "4-bit is lossless" (the test can only show a loss smaller than its margin).
 - Every predicted ratio stays labelled **derived (ceiling)** and never appears in the measured column.
