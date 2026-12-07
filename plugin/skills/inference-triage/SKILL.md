@@ -4,7 +4,7 @@ description: "Route inference performance questions for text, image, audio, vide
 license: Apache-2.0
 compatibility: Uses the inferencekit CLI (Python 3.10+, uv or uvx) or its MCP server. NVIDIA GPUs are fully supported (profiling needs Nsight); AMD ROCm, x86 CPUs and Apple Silicon are guided by references/hardware.md. Written for Claude Code, Codex and OpenCode.
 metadata:
-  version: "0.1.2"
+  version: "0.1.3"
 ---
 
 # Inference triage
