@@ -26,7 +26,7 @@ For consumer VRAM/unified memory limits or minimum-memory baselines under latenc
 Evidence rule 8 ([evidence-rules.md](../inference-triage/references/evidence-rules.md)) forbids comparing speed across precisions **as an engine result**. This skill allows it under three conditions:
 1. **Speed and quality as a pair.** Every format row carries its speed with CI **and** its quality verdict, measured on the exact speed configuration. A row without a quality verdict is NOT RUN on quality and cannot be recommended.
 2. **Labelled** `cross-precision: format trade-off, not an engine comparison`. The speed ratio comes from `bench rounds` (`<metric>_ratio_to_best`, paired CI95) and is quoted as a ratio with its CI, never with `improved` / `regressed`.
-3. **Same engine isolates the format** (e.g. vLLM BF16 vs FP8 vs AWQ). A row that changes engine **and** format (e.g. llama.cpp Q4_K_M) is a deployment option, labelled with both changes, never used to explain the format effect.
+3. **Same engine isolates the format** (e.g. vLLM BF16 vs FP8 vs AWQ). A row that changes engine **and** format (e.g. llama.cpp Q4_K_M) is not a comparison: rerun every engine at the same precision (build the weight type, use offload, fix the setup) before the comparison is reported; until then it is not reported.
 
 ## Inputs (existing intake fields)
 
